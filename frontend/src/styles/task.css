@@ -1,0 +1,125 @@
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--priority-color);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.priority-low {
+  --priority-color: var(--low);
+}
+
+.priority-medium {
+  --priority-color: var(--medium);
+}
+
+.priority-high {
+  --priority-color: var(--high);
+}
+
+.task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-low {
+  background: var(--low-soft);
+  color: var(--low-text);
+}
+
+.badge-medium {
+  background: var(--medium-soft);
+  color: var(--medium-text);
+}
+
+.badge-high {
+  background: var(--high-soft);
+  color: var(--high-text);
+}
+
+.task-date {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.task-title {
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.task-description {
+  color: var(--muted);
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+
+.task-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.task-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--low);
+  cursor: pointer;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.task.completed {
+  background: var(--surface-muted);
+}
+
+.task.completed .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task.completed .task-toggle {
+  color: var(--low-text);
+}
